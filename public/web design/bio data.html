@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> BIO DATA FORM</title>
+        <script>
+            function welcome()
+            {
+               alert("welcome! please fill your bio data");
+            }
+            function focusMsg()
+            {
+                document.bgColor="pink";
+            }
+            function blurMsg()
+            {
+                document.bgColor="white";
+            }
+            function validateform()
+            {
+                var name=document.forms["bio"]["name"].value;
+                var email=document.forms["bio"]["email"].value;
+                var phone=document.forms["bio"]["phone"].value;
+                if(name=="")
+                {
+                    alert("name must be filled");
+                    return false;
+                }
+                if(phone=="")
+                {
+                    alert("phone number must be filled");
+                    return false;
+                }
+                if(isNaN(phone))
+                {
+                    alert("phone number must contain only digits");
+                    return false;
+                }
+                alert("form submitted successfully:");
+                return true;
+            }
+            function citySelect()
+            {
+                alert("city selected");
+            }
+        </script>
+    </head>
+    <body onload="welcome()">
+        <h2 align="center"> BIO DATA FORM</h2>
+        <form name="bio"onsubmit="return validateform()">
+            Name:
+            <input type="text"name="name"onfocus="focusMsg()"onblur="blurMsg()">
+            <br> <br>
+            email:
+             <input type="text"name="email">
+             <br> <br>
+             phone number:
+             <input type="text" name="phone">
+             <br> <br>
+            gender:
+             <input type="radio"name="gender">male
+             <input type="radio"name="gender">female
+             <br> <br>
+            hobbies:
+            <input type="checkbox">reading
+            <input type="checkbox">music
+            <input type="checkbox">sports
+            <br> <br>
+            city:
+            <select onchange="citySelect()">
+                <option>..select city...</option>
+                <option>mangalore</option>
+                <option>mysore</option>
+                <option>bangalore</option>
+            </select>
+            <br> <br>
+            address:
+            <br>
+            <textarea rows="4" cols="30"></textarea>
+            <br> <br>
+            <input type="submit"value="submit">
+            <input type="reset"value="reset">
+        </form>
+    </body>
+</html>
